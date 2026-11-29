@@ -1,3 +1,9 @@
+# [keystore-seed-vault@1.0.0-canary.2](https://github.com/mithiraj95/wallet-provider-extensions/compare/keystore-seed-vault@1.0.0-canary.1...keystore-seed-vault@1.0.0-canary.2) (2026-11-29)
+
+### Bug Fixes
+
+- **keystore-seed-vault:** use authorized npm scope ([fc6ff6a](https://github.com/mithiraj95/wallet-provider-extensions/commit/fc6ff6a3639e5a8cd3c3ada700b6df1552a7fa18))
+
 # keystore-seed-vault@1.0.0-canary.1 (2026-11-29)
 
 ### Bug Fixes
