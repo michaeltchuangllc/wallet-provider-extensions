@@ -34,10 +34,10 @@
     "release:dry-run": "package-releaser --dry-run"
   },
   "dependencies": {
-    "@algorandecosystem/keystore-seed-vault": "workspace:*",
     "@algorandfoundation/accounts-store": "workspace:*",
     "@algorandfoundation/keystore-core": "workspace:*",
-    "@algorandfoundation/wallet-provider": "catalog:"
+    "@algorandfoundation/wallet-provider": "catalog:",
+    "@mithiraj/keystore-seed-vault": "workspace:*"
   },
   "devDependencies": {
     "@algorandfoundation/accounts-keystore-extension": "workspace:*",

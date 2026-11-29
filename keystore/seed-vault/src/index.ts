@@ -2,7 +2,7 @@
  * @module default
  * @packageDocumentation
  *
- * `@algorandecosystem/keystore-seed-vault` is a keystore whose keys live in
+ * `@mithiraj/keystore-seed-vault` is a keystore whose keys live in
  * an external Seed Vault: private material never enters JavaScript and every
  * signature is produced by the vault. It is built in layers, each usable
  * without the one above it:

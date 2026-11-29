@@ -1,4 +1,4 @@
-# @algorandecosystem/keystore-seed-vault
+# @mithiraj/keystore-seed-vault
 
 A keystore whose keys live in an external **Seed Vault**.
 
@@ -9,7 +9,7 @@ key and no local unlock prompt, and it does not depend on any vault vendor.
 
 > [!NOTE]
 > Experimental; canary releases are published to npm under the `next` tag
-> (`npm i @algorandecosystem/keystore-seed-vault@next`). It **replaces** the
+> (`npm i @mithiraj/keystore-seed-vault@next`). It **replaces** the
 > local keystore on a provider; running it beside a local keystore is not
 > supported yet (see [Replacement, not coexistence](#replacement-not-coexistence)).
 > It targets the Wallet Provider canary; see
@@ -40,14 +40,14 @@ and a public key.
   keyUsages: ["sign", "verify"],
   publicKey,
   extractable: false,
-  metadata: { storage: "external", owner: "@algorandecosystem/keystore-seed-vault" },
+  metadata: { storage: "external", owner: "@mithiraj/keystore-seed-vault" },
   version: 1,
 }
 ```
 
 There is no address on a key. An address belongs to an account, and accounts
 are built on keys by an accounts extension, for example
-[`@algorandecosystem/accounts-seed-vault-extension`](../../accounts/seed-vault-extension).
+[`@mithiraj/accounts-seed-vault-extension`](../../accounts/seed-vault-extension).
 Other abstractions (identities, device-bound credentials) build on the same
 keys without inheriting anything account-shaped.
 
@@ -57,7 +57,7 @@ Adapt the vault's native module to `SeedVaultBinding` and inject it. The
 binding reports pure keys and signs with the key an `id` names.
 
 ```typescript
-import type { SeedVaultBinding } from "@algorandecosystem/keystore-seed-vault";
+import type { SeedVaultBinding } from "@mithiraj/keystore-seed-vault";
 
 export const binding: SeedVaultBinding = {
   // Connect, then list what this app is authorized to use.
@@ -99,7 +99,7 @@ The shim works with any `SubtleCrypto`, with or without a keystore.
 
 ```typescript
 import { createKeyHandle } from "@algorandfoundation/keystore-core";
-import { withSubtleSeedVault } from "@algorandecosystem/keystore-seed-vault";
+import { withSubtleSeedVault } from "@mithiraj/keystore-seed-vault";
 
 const subtle = withSubtleSeedVault(crypto.subtle, binding);
 const handle = createKeyHandle("private", { name: "SeedVault" }, false, ["sign"]);
@@ -120,7 +120,7 @@ a locator (`id`) and the binding signs inside the vault. `generateKey`,
 
 ```typescript
 import { Store } from "@tanstack/store";
-import { createSeedVaultKeyStore } from "@algorandecosystem/keystore-seed-vault";
+import { createSeedVaultKeyStore } from "@mithiraj/keystore-seed-vault";
 
 const store = new Store({ keys: [], status: "idle" });
 const keystore = createSeedVaultKeyStore({ binding, store, hooks });
@@ -162,7 +162,7 @@ Call `refresh()` to try again.
 
 ```typescript
 import { Provider } from "@algorandfoundation/wallet-provider";
-import { WithSeedVaultKeyStore } from "@algorandecosystem/keystore-seed-vault";
+import { WithSeedVaultKeyStore } from "@mithiraj/keystore-seed-vault";
 
 const WalletProvider = Provider.withExtensions([WithSeedVaultKeyStore]);
 const provider = new WalletProvider(

@@ -21,7 +21,7 @@ import {
   type SeedVaultSignRequest,
   toKey,
   WithSeedVaultKeyStore,
-} from "@algorandecosystem/keystore-seed-vault";
+} from "@mithiraj/keystore-seed-vault";
 import { Provider } from "@algorandfoundation/wallet-provider";
 import { base64 } from "@scure/base";
 import { Store } from "@tanstack/store";

@@ -1,5 +1,5 @@
 {
-  "name": "@algorandecosystem/keystore-seed-vault",
+  "name": "@mithiraj/keystore-seed-vault",
   "version": "1.0.0-canary.1",
   "description": "Keystore backed by an external Seed Vault: keys never enter JavaScript.",
   "license": "Apache-2.0",
