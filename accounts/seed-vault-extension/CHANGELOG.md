@@ -1,3 +1,9 @@
+# [accounts-seed-vault-extension@1.0.0-canary.3](https://github.com/mithiraj95/wallet-provider-extensions/compare/accounts-seed-vault-extension@1.0.0-canary.2...accounts-seed-vault-extension@1.0.0-canary.3) (2026-11-29)
+
+### Features
+
+- **keystore-seed-vault:** configure npm canary release ([ecf1e40](https://github.com/mithiraj95/wallet-provider-extensions/commit/ecf1e40a1af1e5ddb8be7e75128d06454f5a78bd))
+
 # [accounts-seed-vault-extension@1.0.0-canary.2](https://github.com/mithiraj95/wallet-provider-extensions/compare/accounts-seed-vault-extension@1.0.0-canary.1...accounts-seed-vault-extension@1.0.0-canary.2) (2026-11-26)
 
 ### Bug Fixes
