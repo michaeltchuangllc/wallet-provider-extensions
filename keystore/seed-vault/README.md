@@ -8,10 +8,11 @@ provider-facing side of that arrangement. It has no storage driver, no master
 key and no local unlock prompt, and it does not depend on any vault vendor.
 
 > [!NOTE]
-> Experimental and not published. It **replaces** the local keystore on a
-> provider; running it beside a local keystore is not supported yet (see
-> [Replacement, not coexistence](#replacement-not-coexistence)). It targets the
-> Wallet Provider canary; see
+> Experimental; canary releases are published to npm under the `next` tag
+> (`npm i @algorandecosystem/keystore-seed-vault@next`). It **replaces** the
+> local keystore on a provider; running it beside a local keystore is not
+> supported yet (see [Replacement, not coexistence](#replacement-not-coexistence)).
+> It targets the Wallet Provider canary; see
 > [Migration notes](#migration-notes-wallet-provider-100) for what the 1.0.0
 > keystore release changes.
 
