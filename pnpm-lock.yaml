@@ -191,9 +191,6 @@ importers:
 
   accounts/seed-vault-extension:
     dependencies:
-      '@algorandecosystem/keystore-seed-vault':
-        specifier: workspace:*
-        version: link:../../keystore/seed-vault
       '@algorandfoundation/accounts-store':
         specifier: workspace:*
         version: link:../store
@@ -203,6 +200,9 @@ importers:
       '@algorandfoundation/wallet-provider':
         specifier: 'catalog:'
         version: 1.0.0-canary.5
+      '@mithiraj/keystore-seed-vault':
+        specifier: workspace:*
+        version: link:../../keystore/seed-vault
       '@tanstack/store':
         specifier: 'catalog:'
         version: 0.9.3
