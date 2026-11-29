@@ -6,7 +6,7 @@
   "author": "Algorand Foundation",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/algorandfoundation/wallet-provider-extensions.git",
+    "url": "git+https://github.com/mithiraj95/wallet-provider-extensions.git",
     "directory": "keystore/seed-vault"
   },
   "files": [
