@@ -1,7 +1,6 @@
 {
   "name": "@algorandecosystem/keystore-seed-vault",
   "version": "0.0.0",
-  "private": true,
   "description": "Keystore backed by an external Seed Vault: keys never enter JavaScript.",
   "license": "Apache-2.0",
   "author": "Algorand Foundation",
@@ -10,6 +9,9 @@
     "url": "git+https://github.com/algorandfoundation/wallet-provider-extensions.git",
     "directory": "keystore/seed-vault"
   },
+  "files": [
+    "dist"
+  ],
   "type": "module",
   "sideEffects": false,
   "main": "dist/index.js",
@@ -20,19 +22,26 @@
       "import": "./dist/index.js"
     }
   },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "clean": "rm -rf dist coverage node_modules",
     "docs": "typedoc",
     "test": "vitest run",
     "test:cov": "vitest run --coverage",
-    "bench": "vitest bench"
+    "bench": "vitest bench",
+    "release": "package-releaser",
+    "release:dry-run": "package-releaser --dry-run"
   },
   "dependencies": {
     "@algorandfoundation/keystore-core": "workspace:*",
     "@algorandfoundation/wallet-provider": "catalog:"
   },
   "devDependencies": {
+    "@algorandfoundation/package-releaser": "workspace:^",
     "@tanstack/store": "catalog:",
     "before-after-hook": "catalog:",
     "falcon-1024": "catalog:",
@@ -48,5 +57,14 @@
     "falcon-1024": {
       "optional": true
     }
+  },
+  "release": {
+    "branches": [
+      {
+        "name": "main",
+        "prerelease": "canary",
+        "channel": "next"
+      }
+    ]
   }
 }
