@@ -1,3 +1,10 @@
+# [accounts-seed-vault-extension@1.0.0-canary.4](https://github.com/mithiraj95/wallet-provider-extensions/compare/accounts-seed-vault-extension@1.0.0-canary.3...accounts-seed-vault-extension@1.0.0-canary.4) (2026-11-29)
+
+### Bug Fixes
+
+- **keystore-seed-vault:** target the publishing repository ([e6578fb](https://github.com/mithiraj95/wallet-provider-extensions/commit/e6578fb8d7c30364bf2428b6b4affd39e38eedea))
+- **keystore-seed-vault:** use authorized npm scope ([fc6ff6a](https://github.com/mithiraj95/wallet-provider-extensions/commit/fc6ff6a3639e5a8cd3c3ada700b6df1552a7fa18))
+
 # [accounts-seed-vault-extension@1.0.0-canary.3](https://github.com/mithiraj95/wallet-provider-extensions/compare/accounts-seed-vault-extension@1.0.0-canary.2...accounts-seed-vault-extension@1.0.0-canary.3) (2026-11-29)
 
 ### Features
