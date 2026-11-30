@@ -10,7 +10,9 @@
     "directory": "keystore/seed-vault"
   },
   "files": [
-    "dist"
+    "dist",
+    "android",
+    "expo-module.config.json"
   ],
   "type": "module",
   "sideEffects": false,
@@ -20,6 +22,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./native": {
+      "types": "./dist/native/index.d.ts",
+      "import": "./dist/native/index.js"
     }
   },
   "publishConfig": {
@@ -38,12 +44,14 @@
   },
   "dependencies": {
     "@algorandfoundation/keystore-core": "workspace:*",
-    "@algorandfoundation/wallet-provider": "catalog:"
+    "@algorandfoundation/wallet-provider": "catalog:",
+    "@scure/base": "catalog:"
   },
   "devDependencies": {
     "@algorandfoundation/package-releaser": "workspace:^",
     "@tanstack/store": "catalog:",
     "before-after-hook": "catalog:",
+    "expo-modules-core": "58.0.24",
     "falcon-1024": "catalog:",
     "typedoc": "catalog:",
     "vitest": "catalog:"
@@ -51,10 +59,14 @@
   "peerDependencies": {
     "@tanstack/store": "catalog:",
     "before-after-hook": "catalog:",
+    "expo-modules-core": "*",
     "falcon-1024": "catalog:"
   },
   "peerDependenciesMeta": {
     "falcon-1024": {
+      "optional": true
+    },
+    "expo-modules-core": {
       "optional": true
     }
   },

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 import type { KeyStoreAPI, KeyStoreState } from "@algorandfoundation/keystore-core";
 import { Provider } from "@algorandfoundation/wallet-provider";
@@ -92,7 +93,7 @@ describe("WithSeedVaultKeyStore", () => {
 
 describe("SEED_VAULT_OWNER", () => {
   it("is the name of this package", () => {
-    const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    const pkg = JSON.parse(readFileSync(join(import.meta.dirname, "../package.json"), "utf8"));
     expect(SEED_VAULT_OWNER).toBe(pkg.name);
   });
 });

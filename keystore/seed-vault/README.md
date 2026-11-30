@@ -93,6 +93,32 @@ Optional members:
   single approval.
 - `remove`: revoke this app's access to a key.
 
+### Android (Expo native module)
+
+The package ships the Android Seed Vault client itself: an Expo module
+(`android/`, `expo-module.config.json`) wrapping the Algorand Seed Vault SDK
+and the Solana Mobile Seed Vault SDK, plus a JS wrapper at
+`@mithiraj/keystore-seed-vault/native`. It needs `expo-modules-core` in the app
+(an optional peer) and an Android build; elsewhere `isSupported()` is `false`.
+
+```typescript
+import * as seedVault from "@mithiraj/keystore-seed-vault/native";
+import {
+  createAlgorandSeedVaultBinding,
+  createSolanaSeedVaultBinding,
+} from "@mithiraj/keystore-seed-vault";
+
+await seedVault.bind(); // needs the ACCESS_SEED_VAULT permission
+const algorand = createAlgorandSeedVaultBinding(seedVault); // Falcon-1024, id "<seed>/<index>"
+const solana = createSolanaSeedVaultBinding(seedVault.solana); // Ed25519, id "<authToken>/<account>"
+```
+
+The Algorand binding signs a transaction group under one approval
+(`signBatch`, up to `MAX_BATCH_TRANSACTIONS`); the Solana one signs per payload.
+Both open the vault's authorization screen when no seed is authorized yet
+(`{ authorize: false }` disables it). The bindings take the client as an
+argument, so the main entry never imports `expo-modules-core`.
+
 ## 2. Shim
 
 The shim works with any `SubtleCrypto`, with or without a keystore.

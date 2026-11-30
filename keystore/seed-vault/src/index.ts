@@ -15,6 +15,7 @@
 
 import { WithSeedVaultKeyStore } from "./extension.ts";
 
+export * from "./android.ts";
 export * from "./constants.ts";
 export * from "./engine.ts";
 export * from "./errors.ts";
