@@ -9,7 +9,7 @@ export const SEED_VAULT_ALGORITHM = "SeedVault";
  * hydrates. A package only signs with, refreshes and removes the records it
  * owns, so keys written to the same store by another keystore are left alone.
  */
-export const SEED_VAULT_OWNER = "@algorandecosystem/keystore-seed-vault";
+export const SEED_VAULT_OWNER = "@mithiraj/keystore-seed-vault";
 
 /**
  * The `metadata.storage` value of a vault key: no material is held by any

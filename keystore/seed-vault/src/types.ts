@@ -232,3 +232,61 @@ export interface SeedVaultKeyStoreOptions extends KeyStoreOptions {
     binding?: SeedVaultBinding;
   };
 }
+
+/**
+ * The surface of the Algorand Seed Vault client that
+ * {@link import("./android.ts").createAlgorandSeedVaultBinding} needs. It is
+ * satisfied by the namespace of `@algorandfoundation/react-native-seed-vault`
+ * (`import * as seedVault from ...`), so this package takes no dependency on it.
+ */
+export interface AlgorandSeedVaultClient {
+  isInstalled(): boolean;
+  isConnected(): boolean;
+  bind(): Promise<boolean>;
+  getAuthorizedSeeds(): Promise<
+    {
+      id: number;
+      name: string;
+      accounts: { index: number; address: string; publicKey: string }[];
+    }[]
+  >;
+  authorizeApp(): Promise<boolean>;
+  confirmSignBytes(address: string, data: Uint8Array): Promise<boolean>;
+  signBytes(address: string, data: Uint8Array): Promise<Uint8Array | null>;
+  confirmSignTransaction(address: string, transaction: Uint8Array): Promise<boolean>;
+  signTransaction(address: string, transaction: Uint8Array): Promise<Uint8Array | null>;
+  confirmSignTransactions(address: string, transactions: Uint8Array[]): Promise<boolean>;
+  getConstants(): { MAX_BATCH_TRANSACTIONS: number };
+}
+
+/**
+ * The surface of the Solana Mobile Seed Vault client that
+ * {@link import("./android.ts").createSolanaSeedVaultBinding} needs. It is
+ * satisfied by the `solana` namespace of
+ * `@algorandfoundation/react-native-seed-vault`.
+ */
+export interface SolanaSeedVaultClient {
+  isInstalled(): boolean;
+  hasUnauthorizedSeeds(): boolean;
+  getAuthorizedSeeds(): Promise<
+    {
+      authToken: number;
+      name: string;
+      accounts: { id: number; address: string; name: string | null }[];
+    }[]
+  >;
+  authorizeSeed(): Promise<number>;
+  signMessage(address: string, message: Uint8Array): Promise<Uint8Array | null>;
+  signTransaction(address: string, transaction: Uint8Array): Promise<Uint8Array | null>;
+}
+
+/**
+ * Options for the Android Seed Vault bindings.
+ */
+export interface AndroidSeedVaultBindingOptions {
+  /**
+   * Open the vault's authorization screen when the app has no authorized
+   * seeds yet. Defaults to `true`.
+   */
+  authorize?: boolean;
+}

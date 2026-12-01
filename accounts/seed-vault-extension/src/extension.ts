@@ -6,7 +6,7 @@ import {
   removeAccount,
 } from "@algorandfoundation/accounts-store";
 import type { Key, KeyStoreExtension, KeyStoreState } from "@algorandfoundation/keystore-core";
-import { isSeedVaultKey, type SeedVaultContext } from "@algorandecosystem/keystore-seed-vault";
+import { isSeedVaultKey, type SeedVaultContext } from "@mithiraj/keystore-seed-vault";
 import type { LogStoreApi, LogStoreExtension } from "@algorandfoundation/log-store";
 import type { Extension } from "@algorandfoundation/wallet-provider";
 import type { Store } from "@tanstack/store";

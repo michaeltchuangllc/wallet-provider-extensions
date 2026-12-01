@@ -1,4 +1,4 @@
-# @algorandecosystem/accounts-seed-vault-extension
+# @mithiraj/accounts-seed-vault-extension
 
 Bridge between the Account Store and the Seed Vault keystore.
 
@@ -28,11 +28,11 @@ present on the provider, and must come after them.
 ```typescript
 import { Provider } from "@algorandfoundation/wallet-provider";
 import { WithAccountStore } from "@algorandfoundation/accounts-store";
-import { WithSeedVaultKeyStore } from "@algorandecosystem/keystore-seed-vault";
+import { WithSeedVaultKeyStore } from "@mithiraj/keystore-seed-vault";
 import {
   type SeedVaultAccount,
   WithAccountsSeedVault,
-} from "@algorandecosystem/accounts-seed-vault-extension";
+} from "@mithiraj/accounts-seed-vault-extension";
 
 const WalletProvider = Provider.withExtensions([
   WithSeedVaultKeyStore,
@@ -90,3 +90,7 @@ vault produced for each transaction, in order.
 
 Set `options.accounts.seedVault.autoPopulate` to `false` to keep the extension
 from adding accounts.
+
+Published on npm as `@mithiraj/accounts-seed-vault-extension`.
+
+Install: `npm i @mithiraj/accounts-seed-vault-extension@next`.
